@@ -1,0 +1,18 @@
+server:
+  port: 8082
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres_auth:5432/authdb
+    username: auth
+    password: authpass
+    hikari:
+      schema: public
+  data:
+    redis:
+      host: redis
+      port: 6379
+jwt:
+  secret: ${JWT_SECRET:a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6}
+  expiration-ms: 3600000
+user-service:
+  url: http://user-service:8081/api/users

@@ -1,0 +1,31 @@
+plugins {
+  id 'java'
+  id 'org.springframework.boot' version '4.0.5'
+  id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.demo.user'
+version = '0.0.1-SNAPSHOT'
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(25)
+  }
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'org.springframework.boot:spring-boot-starter-web'
+  implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+  implementation 'org.springframework.boot:spring-boot-starter-validation'
+  implementation 'org.springframework.cloud:spring-cloud-starter-config'
+  implementation 'org.postgresql:postgresql'
+  implementation 'org.flywaydb:flyway-core:11.20.1'
+  implementation 'org.flywaydb:flyway-database-postgresql:11.20.1'
+  compileOnly 'org.projectlombok:lombok'
+  annotationProcessor 'org.projectlombok:lombok'
+  implementation platform('org.springframework.cloud:spring-cloud-dependencies:2025.1.0')
+}

@@ -1,0 +1,21 @@
+server:
+  port: 8084
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres_product:5432/productdb
+    username: product
+    password: productpass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: public
+  jpa:
+    hibernate:
+      ddl-auto: none
+  data:
+    redis:
+      host: redis
+      port: 6379
+  elasticsearch:
+    uris: elasticsearch:9200
+  kafka:
+    bootstrap-servers: kafka:9092

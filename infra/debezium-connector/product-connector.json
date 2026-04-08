@@ -1,0 +1,21 @@
+{
+  "name": "product-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres_product",
+    "database.port": "5432",
+    "database.user": "product",
+    "database.password": "productpass",
+    "database.dbname": "productdb",
+    "topic.prefix": "dbserver1",
+    "table.include.list": "public.products",
+    "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "product_slot",
+    "decimal.handling.mode": "double",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite"
+  }
+}

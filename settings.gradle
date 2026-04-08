@@ -1,0 +1,6 @@
+rootProject.name = 'e-commerce'
+
+include('auth-service')
+include('config-service')
+include('user-service')
+include('product-service')
