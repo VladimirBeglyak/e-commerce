@@ -1,7 +1,8 @@
 package com.commerce.controller;
 
-import com.commerce.entity.Product;
+import com.commerce.model.ProductCreateRequest;
 import com.commerce.model.ProductResponse;
+import com.commerce.model.ProductUpdateRequest;
 import com.commerce.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,8 +22,8 @@ public class ProductController {
   private final ProductService productService;
 
   @PostMapping
-  public ResponseEntity<ProductResponse> create(@RequestBody Product product) {
-    return ResponseEntity.ok(productService.createProduct(product));
+  public ResponseEntity<ProductResponse> create(@RequestBody ProductCreateRequest request) {
+    return ResponseEntity.ok(productService.createProduct(request));
   }
 
   @GetMapping("/{id}")
@@ -31,7 +32,7 @@ public class ProductController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ProductResponse> update(@PathVariable Long id, @RequestBody Product product) {
-    return ResponseEntity.ok(productService.updateProduct(id, product));
+  public ResponseEntity<ProductResponse> update(@PathVariable Long id, @RequestBody ProductUpdateRequest request) {
+    return ResponseEntity.ok(productService.updateProduct(id, request));
   }
 }
